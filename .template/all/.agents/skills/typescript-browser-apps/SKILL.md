@@ -61,12 +61,4 @@ A successful build alone does not establish lifecycle, persistence, or offline
 correctness.
 
 Use [the active project plan](../../../.context/plan.md) for current checks and
-verification gaps. Application tests and routing checks live in `tests/`.
-
-## 4. Evaluate this skill
-
-The [evaluation suite](../../../.context/evals/typescript-browser-apps/EVALUATION.md)
-is part of this skill's supporting resources. Use it when checking changes to the
-skill: it prepares isolated manifest, storage, and camera tasks in temporary
-workspaces. Its intentionally incomplete fixtures are separate from application
-tests and are loaded only for explicit evaluation work.
+verification gaps.

@@ -9,8 +9,7 @@ Run from the repository root with Python 3.13 or newer and the tools below on PA
 
 ```sh
 rtk proxy uv sync --locked
-rtk proxy uv run python .autoresearch/prepare_and_eval.py --check-only
-rtk proxy uv run python -m unittest discover -s tests -v
+rtk proxy uv run --locked python .autoresearch/prepare_and_eval.py --check-only
 ```
 
 This creates `.venv` for the harness scripts. The Python project uses `package = false`; add application packaging only when needed. VS Code selects the checkout's `.venv`. The committed `uv.lock` records the project environment; standalone MCP script dependencies are declared inline and resolved separately by uv.
@@ -25,7 +24,7 @@ This creates `.venv` for the harness scripts. The Python project uses `package =
 6. Keep `CONSTITUTION.md`, `AGENTS.md`, and `CLAUDE.md` identical. Initialize the graph and verify each intended client in the new checkout.
 
 The template contains no project milestones, incident history, or completed-work
-claims. Its specialist guidance, evaluations, hooks, and regression tests are
+claims. Its specialist guidance, static validator, and hooks are
 reusable infrastructure. Graph indexes, environments, and traces are local artifacts.
 
 ## Tool setup
@@ -40,7 +39,7 @@ rtk proxy ast-grep --version
 
 ### code-review-graph
 
-The project `.mcp.json` runs `code-review-graph==2.3.9` through `uvx`. MCP clients that support this configuration file can load it from the repository root. Codex uses the matching server entries in `.codex/config.toml`. Both configurations inherit the client's working directory: open or launch the client at the repository root. Keep both launch definitions synchronized; regression tests check their parity. See the official [Codex MCP configuration](https://learn.chatgpt.com/docs/extend/mcp). Use an existing connection when the client already provides this server.
+The project `.mcp.json` runs `code-review-graph==2.3.9` through `uvx`. MCP clients that support this configuration file can load it from the repository root. Codex uses the matching server entries in `.codex/config.toml`. Both configurations inherit the client's working directory: open or launch the client at the repository root. Keep both launch definitions synchronized. See the official [Codex MCP configuration](https://learn.chatgpt.com/docs/extend/mcp). Use an existing connection when the client already provides this server.
 
 Build the local graph before using it:
 
@@ -80,7 +79,7 @@ The bundled packs are enabled by conditions in
 | Specialist | Use | Supporting resources |
 | :--- | :--- | :--- |
 | [Codebase map](.harness/specialists/codebase-map.md) | “Map this codebase”, “trace the request path”, or “map the impact of this change” | Project architecture and [mapping approaches](.context/references/codebase-map/approaches.md) |
-| [TypeScript browser apps](.harness/specialists/typescript-browser-apps.md) | Browser boundaries, storage, lifetimes, capabilities, and PWA delivery | Browser references and opt-in evaluation suite |
+| [TypeScript browser apps](.harness/specialists/typescript-browser-apps.md) | Browser boundaries, storage, lifetimes, capabilities, and PWA delivery | [Browser runtime checks](.context/references/typescript-browser-apps/browser-runtime.md) and [PWA delivery checks](.context/references/typescript-browser-apps/pwa-delivery.md) |
 | [TypeScript source inspection](.harness/specialists/typescript-source-inspection.md) | Verifying installed-package behavior, `.d.ts` declarations, compiler lib boundaries, and Node runtime flags from `node_modules/` evidence | Package, declaration, and runtime inspection manual |
 | [Rust source inspection](.harness/specialists/rust-source-inspection.md) | Verifying resolved crate sources, active features, trait dispatch, and SDK callback ownership and handoff | Crate, feature, and callback inspection manual |
 | [Verified docs](.harness/specialists/verified-docs.md) | Human documentation: README, onboarding, quickstart, usage guides, release notes — every claim mechanically verified | Claim-verification checklist and sink rules |
@@ -102,22 +101,20 @@ condition and then its owned specialist, references, assets, and evaluation
 bundle, plus its `.agents/skills/<id>/` skill. Retain shared resources still needed
 by another pack. Article requests take
 precedence for MCP recommendations and load diagram rules for software figures.
-Keep the core harness and its tests. See
+Keep the core harness. See
 [registration details](.context/subsystems/tooling.md#domain-pack-registration).
 
-## Static checks and regression tests
+## Verify the starter
 
 ```sh
-rtk proxy python .autoresearch/prepare_and_eval.py --check-only
-rtk proxy python -m unittest discover -s tests -v
+rtk proxy uv run --locked python .autoresearch/prepare_and_eval.py --check-only
 ```
 
 `--check-only` validates required files, byte-identical constitution entry points, and gate injection paths. It returns a failing exit code for drift, missing files, or invalid gate configuration without running behavioral tasks or creating evaluation traces or Pareto data. Omit the flag for normal evaluation and trace recording. Local hook logs and evaluation traces under `.autoresearch/traces/` are ignored by Git.
 
-For optional headless skill runs and per-case Pareto scores, see the
-[evaluation guide](.context/evals/typescript-browser-apps/EVALUATION.md) and
-`.autoresearch/tasks.example.json`. The examples require explicit runner/task
-configuration; normal static checks do not start model runs.
+Record your application's test command in the project plan when its suite is ready.
+To grade project-specific tasks with the evaluator, follow the
+[behavioral task instructions](.autoresearch/program.md#3-opt-in-behavioral-tasks).
 
 ## Codex and Claude hooks
 
@@ -125,9 +122,9 @@ configuration; normal static checks do not start model runs.
 
 Without provider credentials, routing uses explicit whole-word keywords in `decision-gates.json`. Scores of `1.0` indicate a deterministic keyword match, not calibrated model confidence. Custom conditions without keyword metadata retain the original description-overlap fallback. This heuristic does not interpret negation or task intent.
 
-With an inherited `OPENAI_API_KEY`, the runner uses the [Decisions API](https://developers.openai.com/api/docs/guides/decisions): typed `questions`, batched predicates, and typed `answers`. URL/model overrides remain supported. Jev credentials take precedence when both providers are present. Provider failures are logged and do not block the prompt or stop event; deterministic tool-path checks remain local. Provider tests use mocked HTTP responses, so live account access is a separate check.
+With an inherited `OPENAI_API_KEY`, the runner uses the [Decisions API](https://developers.openai.com/api/docs/guides/decisions): typed `questions`, batched predicates, and typed `answers`. URL/model overrides remain supported. Jev credentials take precedence when both providers are present. Provider failures are logged and do not block the prompt or stop event; deterministic tool-path checks remain local.
 
-`context_fold_relevance` ships in shadow mode: the shared runner implements and tests the `PreCompact` scorer (`handle_pre_compact`), but no bundled client configuration registers the event, so no context folds until an adopting project wires a client that delivers it and activates the gate. The template's evaluator supports behavioral tasks supplied by each adopting project; no application-specific task set is included.
+`context_fold_relevance` ships in shadow mode: the shared runner implements the `PreCompact` scorer (`handle_pre_compact`), but no bundled client configuration registers the event, so no context folds until an adopting project wires a client that delivers it and activates the gate. The template's evaluator supports behavioral tasks supplied by each adopting project; no application-specific task set is included.
 
 ## Google Antigravity
 
@@ -181,6 +178,6 @@ DeepSeek Harness loads the template natively; no hook adapter runs on its path.
 ZCode loads the template natively; no hook adapter runs on its path.
 
 - **Workspace instructions:** ZCode reads `AGENTS.md` from the workspace root, which is already the constitution mirror.
-- **Cold memory (Tier 3):** `.zcode/config.json` registers both MCP servers under nested `mcp.servers` with the same launch definitions as `.mcp.json`. Workspace-scoped servers are trusted and connected automatically at session start. Open the repository root as the workspace with `uv` on `PATH` and verify both servers in **Settings → MCP**. A regression test checks launch-definition parity with `.mcp.json`.
+- **Cold memory (Tier 3):** `.zcode/config.json` registers both MCP servers under nested `mcp.servers` with the same launch definitions as `.mcp.json`. Workspace-scoped servers are trusted and connected automatically at session start. Open the repository root as the workspace with `uv` on `PATH` and verify both servers in **Settings → MCP**.
 - **Skills (Tier 2):** ZCode discovers `.agents/skills/<name>/SKILL.md` natively from the workspace root — the same cross-agent tree DSH reads — so specialists are slash-invocable and surface through their descriptions without a port-specific copy. The Trigger Table and `.harness/` specialists remain the canonical Tier 2 prose; `--check-only` derives and validates the skills.
 - **Gates:** ZCode exposes `UserPromptSubmit`, `PreToolUse`, and `Stop` events that could host a gate adapter later; none is registered, so routing in this client is advisory, as with DSH. Tool policy belongs in ZCode's permission modes.

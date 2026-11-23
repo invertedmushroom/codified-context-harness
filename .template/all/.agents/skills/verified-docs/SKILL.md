@@ -24,17 +24,8 @@ duplicating them. Never add narrative to `.context/`.
 
 ## 2. Executable claims
 
-Every concrete claim must pass mechanical verification in the same session:
-
-- Run every shell command you write, or verify the script/flag exists in the
-  owning manifest (`package.json` scripts, `pyproject.toml`, CI config). Prefer
-  naming the script (`npm test`) over duplicating its file list, which rots.
-- Verify every file path and environment variable against the live tree (the
-  committed env example file, config sources) before citing it.
-- A behavioral guarantee ("survives reload", "blocks secret paths") must name
-  the test that asserts it; if none exists, state it as unverified or omit it.
-- Count claims ("24 tests pass") must come from an actual run in this session,
-  or be replaced with the command that produces the count.
+Before publishing, apply the [claim-verification checklist](references/authoring.md#claim-verification-checklist)
+to each concrete claim in the draft.
 
 ## 3. Task-oriented README spine
 
@@ -52,6 +43,4 @@ changes what is claimed and where it lives, not the voice.
 ## 4. Finish line
 
 End the turn by listing each claim class you verified (commands run, paths
-checked, tests named) and any claim you left explicitly unverified. See
-[the authoring reference](references/authoring.md)
-for the claim-verification checklist and sink rules.
+checked, tests named) and any claim you left explicitly unverified.

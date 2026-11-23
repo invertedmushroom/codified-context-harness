@@ -31,7 +31,7 @@ The graph runner is pinned to `code-review-graph==2.3.9`. The context script use
 `mcp>=1.0.0,<2` for the v1 FastMCP API and delegates to `.harness/gates/context_query.py`
 for subsystem listing, section/row-sliced context search, specialist routing, tokenized
 design-lore lookup, and one-call `get_context_for_change(file_paths, query)` retrieval.
-See [decision gates](decision-gates.md),
+See the [gate configuration](../../.harness/gates/decision-gates.json),
 [Copilot hooks](copilot-hooks.md), and [Google hooks](antigravity-hooks.md).
 
 ## Graph and structural search
@@ -49,7 +49,6 @@ quoting, encoding, and Windows filesystem behavior.
 ```sh
 rtk proxy uv sync --locked
 rtk proxy uv run --locked python .autoresearch/prepare_and_eval.py --check-only
-rtk proxy uv run --locked python -m unittest discover -s tests -v
 ```
 
 Static checks require registered files, identical constitution mirrors, and
@@ -58,16 +57,7 @@ only as valid JSON lists; other required contracts retain the minimum-content gu
 Static checks also validate the `.agents/skills` and `.dsh/bundles` surfaces:
 constrained skill frontmatter, one-level entrypoint discovery, name collisions,
 relative links, gate-derived skill requirements, and bundle manifests.
-Tests cover native client adapters, routing, mocked provider protocols, MCP
-configuration parity, and static checks. Specialist evaluations in
-`.context/evals/typescript-browser-apps/` run explicitly in temporary workspaces.
-
-Static-validation fixtures copy the evaluator and required files before importing
-the evaluator from that temporary checkout. Routing/process helpers and derived
-paths therefore bind to the fixture. Reassigning `ROOT` after import does not
-reload helper modules or recompute derived paths. If a test changes helper source
-or needs a missing helper to bind as `None`, import a fresh evaluator from the
-fixture. Required-file checks still detect deletion after a helper was loaded.
+Record application regression commands in the project plan as suites are added.
 
 ## Behavioral evaluation seam
 
@@ -87,17 +77,8 @@ tasks continue; malformed configuration fails without updating the frontier.
 Normal evaluation records per-task Pareto vectors and exits nonzero when any
 task fails. Static checks neither launch tasks nor create evaluation artifacts.
 
-Optional domain adapters can prepare fixture workspaces, snapshot mutable skill
-guidance, invoke a configured headless runner, then grade with fixed external
-checks. The browser adapter and example configs are described in its
-[evaluation guide](../evals/typescript-browser-apps/EVALUATION.md). Solver failure
-skips grading. Workspaces and raw results are retained for review; an isolated
-working directory alone does not enforce filesystem access restrictions.
-
 Compare candidates under the same task IDs, grading checks, and runner/model
 settings. Keep reusable docs free of run scores; inspect ignored traces instead.
-The example JSON files are inert. `runner.local.json` is ignored; credentials
-come from the installed runner's environment or login.
 
 ## Subsystem contract authoring
 
@@ -131,7 +112,6 @@ specialist/reference dependencies and the harness hash from the current registry
 To remove a domain pack, remove its condition first, then delete its specialist,
 references, optional evaluation bundle, and its `.agents/skills/<id>/` skill. Core
 validation stays applicable.
-Browser-specific integration tests skip when that pack is unregistered.
 
 Actual architectural contracts belong in `.context/subsystems/`; reusable manuals
 belong in `.context/references/<domain>/`. `list_subsystems` lists actual contracts.
@@ -159,8 +139,7 @@ Static checks require and validate the bundle manifest: JSON shape,
 `dsh.bundle.patch`, an mcp-client insert with a `serverName`, a locale JSON with
 `meta.title` and `meta.description`, and `icon.svg`.
 
-The `.agents` and `.dsh` trees are mirrored into `.template/clean/` with the rest
-of the clean template. DSH and ZCode run none of the hook adapters: routing
+DSH and ZCode run none of the hook adapters: routing
 comes from the skill catalog plus the constitution's Trigger Table, and tool
 policy belongs in each client's permission presets and sandbox settings.
 
@@ -193,8 +172,7 @@ It checks all inline SVGs, rectangle grid/collisions, and supported orthogonal
 connectors, without executing JavaScript or mutating the input. It does not
 verify topology, text layout, clearance, layer order, accessibility, scientific
 claims, or dynamically generated geometry. Browser and evidence checks remain
-separate. Geometry regression cases live in `tests/test_diagram_geometry.py`;
-routing and resource integration checks live in `tests/test_visual_specialists.py`.
+separate.
 
 ## Memory maintenance
 
