@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Three-tiered context stack">
+  <rect width="128" height="128" rx="24" fill="#16233f"/>
+  <rect x="26" y="28" width="76" height="16" rx="6" fill="#7ea6ff"/>
+  <rect x="26" y="56" width="76" height="16" rx="6" fill="#4d7fe8"/>
+  <rect x="26" y="84" width="76" height="16" rx="6" fill="#2f5bbf"/>
+  <path d="M64 44v12M64 72v12" stroke="#cfe0ff" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="64" cy="40" r="3.5" fill="#cfe0ff"/>
+</svg>

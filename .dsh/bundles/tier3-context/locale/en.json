@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Tier 3 context",
+    "description": "Connects the repository's codified-context MCP server so agents can look up subsystem contracts, design lore, symptoms, and specialist routing through mcp__tier3-context__ tools."
+  }
+}

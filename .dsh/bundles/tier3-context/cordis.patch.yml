@@ -1,0 +1,15 @@
+# Configuration-only bundle: one MCP client row for the repository's Tier 3
+# codified-context server. Set `cwd` to the repository root before installing;
+# without it the relative command cannot start. failOnStartupError stays false,
+# so a missing working directory never blocks harness startup. `uv` must be on
+# the harness process PATH.
+- insert:
+    - id: tier3-context
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: tier3-context
+        transport: stdio
+        command: uv
+        args: ['run', '.context/mcp_context_server.py']
+        # cwd: /path/to/repository-root
+        failOnStartupError: false

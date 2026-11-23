@@ -1,0 +1,433 @@
+{
+  "$schema": "https://typesafe.ai/schemas/decision-gates-v1.json",
+  "engine_preference": [
+    "deterministic_rule",
+    "jev-1.14.0",
+    "openai:v1/decisions:gpt-6-luna"
+  ],
+  "default_mode": "shadow",
+  "trace_log": ".autoresearch/traces/decision_gates.jsonl",
+  "gates": {
+    "prompt_skill_router": {
+      "hook": "UserPromptSubmit",
+      "mode": "active",
+      "type": "multi_predicate",
+      "threshold": 0.85,
+      "description": "Zero-context-load pointer router: evaluates specialist trigger conditions outside the main LLM context and injects only matching .harness/ files.",
+      "conditions": [
+        {
+          "id": "codebase-map",
+          "inject_path": ".harness/specialists/codebase-map.md",
+          "keywords": [
+            "codebase-map",
+            "codebase map",
+            "map this codebase",
+            "map the codebase",
+            "map this repository",
+            "map this repo",
+            "floorplan of this app",
+            "how does this app fit together",
+            "how this app fits together",
+            "trace the request path",
+            "map the impact of this change"
+          ],
+          "condition": "The reader wants to understand an existing application through a source-linked map, trace how a user action reaches an endpoint or stored state, or see which behaviors a change could affect. A standalone illustration, a design proposal, or a request for a review verdict alone is outside this scope.",
+          "cold_memory": ".context/architecture.l1-l3.md",
+          "references": [
+            ".context/references/codebase-map/approaches.md"
+          ],
+          "paradigm": "CONCEPTUAL_CHAINING",
+          "priority": 104
+        },
+        {
+          "id": "concept-article",
+          "inject_path": ".harness/specialists/concept-article.md",
+          "keywords": [
+            "concept-article",
+            "technical article",
+            "visual essay",
+            "interactive explanation",
+            "long-form explanation",
+            "scrolling article",
+            "html article"
+          ],
+          "condition": "The requested deliverable is a self-contained scrolling HTML technical article, visual essay, or long-form interactive explanation integrating prose with code, mathematics, scientific figures, or evidence. Ordinary prose edits, slides, and website implementation alone do not require this specialist.",
+          "cold_memory": ".context/references/concept-article/authoring.md",
+          "references": [
+            ".harness/assets/concept-article/article.html",
+            ".harness/specialists/diagram-design.md",
+            ".context/references/diagram-design/visual-design.md",
+            ".harness/tools/verify-diagram-geometry.py"
+          ],
+          "paradigm": "CONCEPTUAL_CHAINING",
+          "priority": 110
+        },
+        {
+          "id": "diagram-design",
+          "inject_path": ".harness/specialists/diagram-design.md",
+          "keywords": [
+            "diagram-design",
+            "diagram",
+            "diagrams",
+            "wire frame",
+            "wire-frame"
+          ],
+          "condition": "The user wants to create or revise software engineering diagrams of architecture, runtime tiers, spatial/sharded boundaries, sequence protocols, state machines, data models, wire frames, or resource lifecycles using self-contained HTML or inline SVG. General architecture decisions, SVG icon edits, and scientific plotting alone do not require these orthogonal diagram rules.",
+          "cold_memory": ".context/references/diagram-design/visual-design.md",
+          "references": [
+            ".harness/tools/verify-diagram-geometry.py"
+          ],
+          "paradigm": "CONCEPTUAL_CHAINING",
+          "priority": 105
+        },
+        {
+          "id": "typescript-browser-apps",
+          "inject_path": ".harness/specialists/typescript-browser-apps.md",
+          "keywords": [
+            "typescript-browser-apps",
+            "indexeddb",
+            "opfs",
+            "web worker",
+            "web workers",
+            "service worker",
+            "service workers",
+            "pwa",
+            "browser storage",
+            "browser persistence",
+            "browser runtime",
+            "browser lifecycle",
+            "browser capabilities",
+            "postmessage",
+            "messageport",
+            "iframe",
+            "camera",
+            "wake lock",
+            "fullscreen",
+            "manifest.webmanifest",
+            "web app manifest",
+            "installed app"
+          ],
+          "condition": "The task changes a TypeScript browser app's runtime input validation, browser storage or migrations (IndexedDB/OPFS), Worker/message boundaries, resource lifetimes, suspend/resume or device capabilities, iframe sandboxes, or PWA manifest, installation, caching, offline behavior, or service-worker updates.",
+          "cold_memory": ".context/references/typescript-browser-apps/browser-runtime.md",
+          "paradigm": "CONCEPTUAL_CHAINING",
+          "priority": 100,
+          "globs": [
+            "*.webmanifest",
+            "**/*.webmanifest",
+            "**/service-worker.*",
+            "**/sw.*"
+          ],
+          "references": [
+            ".context/references/typescript-browser-apps/pwa-delivery.md"
+          ]
+        },
+        {
+          "id": "typescript-source-inspection",
+          "inject_path": ".harness/specialists/typescript-source-inspection.md",
+          "keywords": [
+            "typescript-source-inspection",
+            "node_modules",
+            "d.ts",
+            "type declarations",
+            "type declaration",
+            "declaration files",
+            "lib.dom",
+            "lib.webworker",
+            "installed package",
+            "installed packages",
+            "package exports",
+            "exports map",
+            "npm ls",
+            "undici",
+            "illegal invocation",
+            "node flags",
+            "node runtime flags"
+          ],
+          "condition": "The task depends on the actual behavior of an installed npm package, bundled TypeScript declarations (.d.ts, lib.dom vs lib.webworker), package exports resolution, or Node runtime flags, and that behavior must be verified from node_modules sources, declaration files, or a minimal runtime probe rather than assumed from training data. Ordinary application-code edits against known APIs do not require this specialist.",
+          "cold_memory": ".context/references/typescript-source-inspection/package-inspection.md",
+          "paradigm": "EXPERT_LEXICON",
+          "priority": 90,
+          "globs": [
+            "*.d.ts",
+            "**/*.d.ts"
+          ]
+        },
+        {
+          "id": "rust-source-inspection",
+          "inject_path": ".harness/specialists/rust-source-inspection.md",
+          "keywords": [
+            "rust-source-inspection",
+            "cargo metadata",
+            "cargo tree",
+            "crate source",
+            "crate sources",
+            "resolved crate",
+            "crate internals",
+            "rust trait",
+            "cargo features",
+            "cargo feature",
+            "rust feature",
+            "rust callback",
+            "rust sdk",
+            "generated rust bindings"
+          ],
+          "condition": "The task depends on unclear or disputed Rust crate or SDK behavior: exact resolved source/version, trait dispatch, feature activation, generated bindings, or callback ownership and thread/queue boundaries. Verify against the resolved crate, target/feature configuration, and a focused compiler or runtime probe. Ordinary Rust application edits, formatting, or Cargo manifest changes against known APIs do not require this specialist.",
+          "cold_memory": ".context/references/rust-source-inspection/crate-inspection.md",
+          "paradigm": "EXPERT_LEXICON",
+          "priority": 90
+        },
+        {
+          "id": "verified-docs",
+          "inject_path": ".harness/specialists/verified-docs.md",
+          "keywords": [
+            "verified-docs",
+            "readme",
+            "document for humans",
+            "for humans",
+            "human documentation",
+            "onboarding",
+            "onboarding guide",
+            "quickstart",
+            "quick start",
+            "getting started",
+            "user guide",
+            "usage guide",
+            "setup instructions",
+            "release notes",
+            "architecture walkthrough"
+          ],
+          "condition": "The task includes creating or updating human-facing documentation: the README, onboarding or quickstart guides, usage or setup documentation, a human architecture walkthrough, or release notes. Implementation, bug-fix, refactoring, and machine-contract (.context/) work alone does not require this specialist.",
+          "cold_memory": ".context/references/verified-docs/authoring.md",
+          "paradigm": "CONCEPTUAL_CHAINING",
+          "priority": 75,
+          "globs": [
+            "readme.md",
+            "**/readme.md",
+            "docs/**"
+          ]
+        },
+        {
+          "id": "correct",
+          "inject_path": ".harness/specialists/correct.md",
+          "keywords": [
+            "/correct",
+            "recurring mistake",
+            "recurring mistakes",
+            "recurring bug",
+            "recurring bugs",
+            "repeated mistake",
+            "repeated mistakes",
+            "repeated correction",
+            "repeated corrections",
+            "encode correction",
+            "encode repeated",
+            "prevent this mistake",
+            "prevent this failure class",
+            "stop making this mistake"
+          ],
+          "condition": "The user invoked /correct or wants to audit a recurring contributor or agent mistake across multiple historical occurrences and prevent that failure class with a structural change, ast-grep rule, or behavioral check. A single isolated bug fix without recurring history does not require this specialist.",
+          "cold_memory": ".context/symptom-cause-fix.md",
+          "references": [
+            ".harness/tools/ast-grep.md"
+          ],
+          "paradigm": "CONCEPTUAL_CHAINING",
+          "priority": 84
+        },
+        {
+          "id": "create-verification-skill",
+          "inject_path": ".harness/specialists/create-verification-skill.md",
+          "keywords": [
+            "create-verification-skill",
+            "create verification skill",
+            "create a verification skill",
+            "build a verification skill",
+            "app verification skill",
+            "app verification workflow",
+            "user journey verification",
+            "reusable verification workflow",
+            "verify app workflow",
+            "verify-<app>"
+          ],
+          "condition": "The user wants to create and exercise a reusable project-local verify-<app> verification skill that drives real UI, CLI, or public API user journeys end to end. Ordinary unit tests, TDD slices, or single bug reproductions do not require this specialist.",
+          "cold_memory": ".context/subsystems/tooling.md",
+          "paradigm": "CONCEPTUAL_CHAINING",
+          "priority": 86
+        },
+        {
+          "id": "create-formal-verification-skill",
+          "inject_path": ".harness/specialists/create-formal-verification-skill.md",
+          "keywords": [
+            "create-formal-verification-skill",
+            "create formal verification skill",
+            "formal verification",
+            "model check",
+            "model-check",
+            "model checker",
+            "tla+",
+            "alloy",
+            "lean 4",
+            "rocq",
+            "invariant verification skill",
+            "prove invariant",
+            "prove this invariant"
+          ],
+          "condition": "The user wants to create and exercise a reusable project-local formal verification skill for a stated safety or protocol invariant using a model checker or code verifier (such as TLA+, Alloy, Lean 4, or Rocq). Ordinary unit tests, architecture discussions mentioning invariants, or app UI checks do not require this specialist.",
+          "cold_memory": ".context/architecture.l1-l3.md",
+          "paradigm": "CHUNKED_SYMBOLISM",
+          "priority": 88
+        },
+        {
+          "id": "grounded-prm-debugger",
+          "inject_path": ".harness/specialists/grounded-prm-debugger.md",
+          "keywords": [
+            "bug",
+            "bugs",
+            "debug",
+            "debugging",
+            "failure",
+            "failing",
+            "flaky",
+            "crash",
+            "regression",
+            "deadlock",
+            "race condition",
+            "slow"
+          ],
+          "condition": "The user is reporting a bug, test failure, flaky behavior, crash, or performance regression that needs diagnosis.",
+          "cold_memory": ".context/symptom-cause-fix.md",
+          "paradigm": "CONCEPTUAL_CHAINING",
+          "priority": 80
+        },
+        {
+          "id": "tdd",
+          "inject_path": ".harness/specialists/tdd.md",
+          "keywords": [
+            "tdd",
+            "test-driven",
+            "test driven",
+            "red-green",
+            "vertical slice",
+            "vertical slices",
+            "tracer bullet"
+          ],
+          "condition": "The user wants test-driven feature development using vertical tracer-bullet slices, behavior-focused public-interface tests, or boundary-only mocking.",
+          "cold_memory": ".context/references/tdd/tests.md",
+          "references": [
+            ".context/references/tdd/mocking.md"
+          ],
+          "paradigm": "CHUNKED_SYMBOLISM",
+          "priority": 72
+        },
+        {
+          "id": "wayfinder",
+          "inject_path": ".harness/specialists/wayfinder.md",
+          "keywords": [
+            "wayfinder",
+            "wayfinding",
+            "decision map"
+          ],
+          "condition": "The user explicitly asks to map a large, ambiguous multi-session effort as a decision map and one-session decision tickets before committing to an implementation plan.",
+          "cold_memory": ".context/plan.md",
+          "paradigm": "CONCEPTUAL_CHAINING",
+          "priority": 85
+        },
+        {
+          "id": "system-architect-atam",
+          "inject_path": ".harness/specialists/system-architect-atam.md",
+          "keywords": [
+            "design",
+            "architecture",
+            "architectural",
+            "coupling",
+            "cohesion",
+            "seam",
+            "seams",
+            "deep module",
+            "deep modules",
+            "design it twice",
+            "trade-offs",
+            "tradeoff",
+            "non-functional"
+          ],
+          "condition": "The user wants to design system architecture, evaluate module depth, seams, or coupling/cohesion, or analyze non-functional quality trade-offs.",
+          "cold_memory": ".context/architecture.l1-l3.md",
+          "references": [
+            ".context/references/architecture/deep-modules.md"
+          ],
+          "paradigm": "EXPERT_LEXICON",
+          "priority": 60
+        },
+        {
+          "id": "cmcts-solver",
+          "inject_path": ".harness/specialists/cmcts-solver.md",
+          "keywords": [
+            "implement",
+            "implementing",
+            "implementation",
+            "state machine",
+            "concurrency",
+            "refactor",
+            "refactoring",
+            "complex feature"
+          ],
+          "condition": "The request involves implementing a complex feature, state machine, concurrency logic, or multi-file refactoring.",
+          "cold_memory": ".context/architecture.l1-l3.md",
+          "paradigm": "CHUNKED_SYMBOLISM",
+          "priority": 0,
+          "fallback": true
+        },
+        {
+          "id": "review-tribunal",
+          "inject_path": ".harness/review-tribunal/00-orchestrator.md",
+          "keywords": [
+            "review",
+            "audit",
+            "pull request",
+            "git diff"
+          ],
+          "condition": "The user is asking to review a pull request, audit a git diff, or check security boundaries and design trade-offs.",
+          "cold_memory": ".context/design-lore-taxonomy.json",
+          "paradigm": "EXPERT_LEXICON",
+          "priority": 70
+        },
+        {
+          "id": "ast-grep",
+          "inject_path": ".harness/tools/ast-grep.md",
+          "keywords": [
+            "ast",
+            "ast-grep",
+            "structural search",
+            "codemod",
+            "codemods",
+            "lint rule"
+          ],
+          "condition": "The user wants to perform syntax-aware structural code search, repeated AST codemods, or write an executable lint rule.",
+          "cold_memory": ".context/subsystems/tooling.md",
+          "paradigm": "CONCEPTUAL_CHAINING",
+          "priority": 50
+        }
+      ]
+    },
+    "premature_stop_guard": {
+      "hook": "Stop",
+      "mode": "active",
+      "type": "choice",
+      "block_on": "announcing_unexecuted_work",
+      "min_confidence": 0.75,
+      "question": "How does the assistant's final paragraph end this turn?",
+      "choices": [
+        "completed_work_or_final_answer",
+        "waiting_for_user_decision_or_clarification",
+        "announcing_unexecuted_work"
+      ],
+      "remediation_nudge": "You ended the turn by announcing the next step instead of executing it. Execute the step or verification command now."
+    },
+    "context_fold_relevance": {
+      "hook": "PreCompact",
+      "mode": "shadow",
+      "type": "score",
+      "fold_if_done_score_above": 0.8,
+      "question": "Given the current active task, how completely finished are we with this earlier tool output (0 = still actively needed for the current bug/edit, 1 = completely done / safe to fold into a 1-line summary)?"
+    }
+  }
+}
