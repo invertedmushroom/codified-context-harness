@@ -39,19 +39,19 @@ rtk proxy ast-grep --version
 
 ### code-review-graph
 
-The project `.mcp.json` runs `code-review-graph==2.3.9` through `uvx`. MCP clients that support this configuration file can load it from the repository root. Codex uses the matching server entries in `.codex/config.toml`. Both configurations inherit the client's working directory: open or launch the client at the repository root. Keep both launch definitions synchronized. See the official [Codex MCP configuration](https://learn.chatgpt.com/docs/extend/mcp). Use an existing connection when the client already provides this server.
+The starter’s `.mcp.json` launches the graph server with `uvx code-review-graph serve`. MCP clients that support this configuration file can load it from the repository root. Codex uses the matching server entries in `.codex/config.toml`. Both configurations inherit the client's working directory: open or launch the client at the repository root. Keep both launch definitions synchronized. See the official [Codex MCP configuration](https://learn.chatgpt.com/docs/extend/mcp). Use an existing connection when the client already provides this server.
 
 Build the local graph before using it:
 
 ```sh
-rtk proxy uvx --from code-review-graph==2.3.9 code-review-graph build --repo .
-rtk proxy uvx --from code-review-graph==2.3.9 code-review-graph status --repo .
+rtk proxy uvx code-review-graph build --repo .
+rtk proxy uvx code-review-graph status --repo .
 ```
 
 After source changes, refresh it with:
 
 ```sh
-rtk proxy uvx --from code-review-graph==2.3.9 code-review-graph update --repo .
+rtk proxy uvx code-review-graph update --repo .
 ```
 
 The graph database and generated artifacts live in the ignored `.code-review-graph/` directory. Markdown contracts remain tracked in Git. The configured server exposes seven tools for graph maintenance, focused context, relationship queries, review impact, statistics, and documentation. Embeddings are optional and are not configured.

@@ -15,7 +15,7 @@
 
 `pyproject.toml` uses `package = false` for harness scripts; `uv.lock` pins its environment (`uv sync --locked`). Standalone MCP servers resolve their inline dependencies separately via `uv` / `uvx`.
 
-- `.mcp.json` and `.codex/config.toml` launch `code-review-graph==2.3.9` and `codified-context-tier3` (`uv run .context/mcp_context_server.py`).
+- `.mcp.json` and `.codex/config.toml` launch `code-review-graph` through `uvx` and `codified-context-tier3` (`uv run .context/mcp_context_server.py`).
 - `.agents/mcp_config.json` registers the same servers under `harness-` names for Google Antigravity.
 - Open clients at the repository root so relative launch paths resolve cleanly.
 - `codified-context-tier3` delegates to `.harness/gates/context_query.py` for subsystem listing, section/row-sliced search, specialist routing, tokenized DesignLore lookup, and one-call `get_context_for_change(file_paths, query)` retrieval with POSIX relative paths and read-only MCP tool annotations.
@@ -28,7 +28,7 @@
 
 ## Graph, structural search, and verification
 
-- Build/refresh `code-review-graph` per checkout (`uvx --from code-review-graph==2.3.9 code-review-graph build|update --repo .`).
+- Build the graph in each checkout with `uvx code-review-graph build --repo .` and refresh it with `uvx code-review-graph update --repo .`.
 - Prefix shell commands with `rtk` (`rtk proxy <cmd>` for complete output or unsupported subcommands).
 - Load `.harness/tools/ast-grep.md` for structural code searches/codemods and `.harness/tools/windows-shell.md` for Windows shell/quoting issues.
 - Validate harness integrity with:

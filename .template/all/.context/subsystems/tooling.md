@@ -27,7 +27,7 @@ automatically. ZCode and DSH register no hook adapters; their routing comes from
 inherit its working directory. Codex requires project trust before loading
 project configuration; client discovery and hook enforcement need session checks.
 
-The graph runner is pinned to `code-review-graph==2.3.9`. The context script uses
+The graph runner uses `uvx code-review-graph` without a version pin. The context script uses
 `mcp>=1.0.0,<2` for the v1 FastMCP API and delegates to `.harness/gates/context_query.py`
 for subsystem listing, section/row-sliced context search, specialist routing, tokenized
 design-lore lookup, and one-call `get_context_for_change(file_paths, query)` retrieval.

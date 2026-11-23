@@ -14,8 +14,8 @@ rtk proxy uv run --locked python .autoresearch/prepare_and_eval.py --check-only
 Build or refresh the local `code-review-graph` index when needed:
 
 ```sh
-rtk proxy uvx --from code-review-graph==2.3.9 code-review-graph build --repo .
-rtk proxy uvx --from code-review-graph==2.3.9 code-review-graph update --repo .
+rtk proxy uvx code-review-graph build --repo .
+rtk proxy uvx code-review-graph update --repo .
 ```
 
 ## Starting a new project from this starter
