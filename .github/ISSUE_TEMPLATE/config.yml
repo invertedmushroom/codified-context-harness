@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions, client setup & Show and Tell
+    url: https://github.com/invertedmushroom/three_harness/discussions
+    about: Ask setup questions, share custom domain packs, or discuss harness design in Discussions.

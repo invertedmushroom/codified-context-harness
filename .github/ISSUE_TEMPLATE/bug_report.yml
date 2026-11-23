@@ -1,0 +1,59 @@
+name: Bug report
+description: Report a hook failure, routing bug, MCP error, or static validation issue
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: client
+    attributes:
+      label: Coding agent / client
+      options:
+        - Claude Code
+        - Codex
+        - GitHub Copilot (CLI / VS Code)
+        - Google Antigravity (App / IDE / agy)
+        - DeepSeek Harness (DSH)
+        - ZCode
+        - Offline CLI / unittest only
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: OS and shell
+      options:
+        - Windows (PowerShell)
+        - Windows (Git Bash / WSL)
+        - macOS (zsh / bash)
+        - Linux (bash / zsh)
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the expected behavior and what happened instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: Prompt text, hook event, or command that reproduces the issue.
+      placeholder: |
+        echo '{"prompt":"..."}' | uv run python .harness/gates/run_gate.py --hook UserPromptSubmit
+    validations:
+      required: true
+
+  - type: textarea
+    id: check_output
+    attributes:
+      label: Output of static check
+      description: Paste the output of `uv run python .autoresearch/prepare_and_eval.py --check-only` (redact any tokens or local paths if needed).
+      render: shell
+    validations:
+      required: false

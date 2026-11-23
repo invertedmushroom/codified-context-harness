@@ -1,0 +1,28 @@
+name: Harness CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Sync environment
+        run: uv sync --locked
+
+      - name: Static harness validation
+        run: uv run --locked python .autoresearch/prepare_and_eval.py --check-only
+
+      - name: Regression suite
+        run: uv run --locked python -m unittest discover -s tests -v

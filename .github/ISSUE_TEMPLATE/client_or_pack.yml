@@ -1,0 +1,30 @@
+name: Client adapter or domain pack
+description: Propose support for a new coding agent client or an optional specialist pack
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Request type
+      options:
+        - New coding-agent client adapter (hooks / MCP / skills)
+        - New optional domain specialist pack
+        - Improvement to an existing specialist or gate
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Explain the workflow or failure class this covers and why existing specialists or adapters do not.
+    validations:
+      required: true
+
+  - type: textarea
+    id: spec
+    attributes:
+      label: Target client spec or pack contract
+      description: Link to the client's hook/MCP/skill documentation, or sketch the proposed trigger keywords, globs, and verification check.
+    validations:
+      required: true
