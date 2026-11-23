@@ -37,7 +37,7 @@ class StaticValidationTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="three-validation-")
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name) / "repo"
+        self.root = Path(self.temp.name).resolve() / "repo"
         source_evaluator = load_script("evaluator_source", REPO_ROOT / EVALUATOR_PATH)
         required = [path.relative_to(REPO_ROOT) for path in source_evaluator.get_required_files()]
         paths = set(required) | set(TOOLING_FILES) | {

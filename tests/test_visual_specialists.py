@@ -70,7 +70,7 @@ class VisualSpecialistTests(unittest.TestCase):
         checker = '.harness/tools/verify-diagram-geometry.py'
         for removed in VISUAL_IDS:
             with self.subTest(removed=removed), tempfile.TemporaryDirectory() as directory:
-                root = Path(directory)
+                root = Path(directory).resolve()
                 path = root / '.harness/gates/decision-gates.json'
                 path.parent.mkdir(parents=True)
                 remaining = [item for item in CONDITIONS if item['id'] != removed]

@@ -17,7 +17,7 @@ class DomainRegistryTests(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory(prefix="domain-registry-")
         self.addCleanup(temporary.cleanup)
-        self.root = Path(temporary.name)
+        self.root = Path(temporary.name).resolve()
         self.registry = load_script("domain_registry", REPO_ROOT / ".harness/gates/routing.py")
         self.fallback = {
             "id": "solver", "condition": "Implement a feature.", "keywords": ["implement"],
@@ -455,6 +455,19 @@ class DomainRegistryTests(unittest.TestCase):
         self.assertTrue(any("DL-0008" in p for p in folding_ptrs))
         typo_ptrs = cq.build_prompt_context_pointers(self.root, "fix typo in crates/core/src/lib.rs")
         self.assertFalse(any("DesignLore" in p for p in typo_ptrs))
+
+    def test_relative_posix_resolves_non_canonical_repo_root(self):
+        cq = load_script("context_query_rel_test", REPO_ROOT / ".harness/gates/context_query.py")
+        alias_dir = self.root / "alias_dir"
+        alias_dir.mkdir(parents=True, exist_ok=True)
+        target = self.root / ".context/references/ownership/main.md"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text("# Ownership\n", encoding="utf-8")
+        non_canonical_root = alias_dir / ".."
+        self.assertEqual(
+            cq.relative_posix(target.resolve(), non_canonical_root),
+            ".context/references/ownership/main.md",
+        )
 
 
 if __name__ == "__main__":
