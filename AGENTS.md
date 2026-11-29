@@ -72,3 +72,4 @@ Eliminate verbose Chain-of-Thought filler. Route all intermediate reasoning thro
 - **`code-review-graph`:** Before cross-file changes or code reviews, request minimal graph context for this repository. Build or update the graph first when missing or stale; use targeted caller/callee and impact queries. Confirm findings against source. Setup: `README.md`; details: `.context/subsystems/tooling.md`.
 - **`ast-grep`:** Load `.harness/tools/ast-grep.md` for structural searches, repeated rewrites, or lint rules.
 - **`windows-shell`:** Load `.harness/tools/windows-shell.md` when a shell command fails on Windows or quoting, encoding, or path-form behavior is uncertain.
+- **`linux-shell`:** Load `.harness/tools/linux-shell.md` when a Linux command fails or its shell, PATH, executable mode, or mount behavior is uncertain.

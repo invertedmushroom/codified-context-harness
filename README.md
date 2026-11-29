@@ -51,6 +51,8 @@ uv run python .autoresearch/prepare_and_eval.py --check-only
 uv run python -m unittest discover -s tests -v
 ```
 
+For Linux or a remote Linux workspace, run Quickstart from the checkout on the execution host. Check that `uv` is on the path inherited by the agent, hooks, and MCP processes. See [Linux shell execution](.harness/tools/linux-shell.md) for shell, path, and filesystem diagnostics.
+
 `pyproject.toml` sets `package = false` so `.venv` serves only the harness tooling and tests; standalone MCP scripts declare inline PEP 723 dependencies resolved separately by `uv`.
 
 ### Adopt into a new project

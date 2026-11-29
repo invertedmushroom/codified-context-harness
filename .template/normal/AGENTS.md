@@ -34,6 +34,7 @@ owning reference before editing or finalizing:
 | **In-Flight** | Complex implementation, algorithmic design, or multi-file refactoring | [`cmcts-solver`](.agents/skills/cmcts-solver/SKILL.md) | [`docs/contracts/`](docs/contracts/README.md) |
 | **In-Flight** | Bug report, failing test, flaky behavior, or regression | [`grounded-prm-debugger`](.agents/skills/grounded-prm-debugger/SKILL.md) | [`docs/invariants.md`](docs/invariants.md), [`docs/plan/deviations.md`](docs/plan/deviations.md) |
 | **In-Flight** | Shell command fails on Windows, or quoting/encoding/path forms are uncertain | [`windows-shell`](.agents/skills/windows-shell/SKILL.md) | — |
+| **In-Flight** | Linux command fails, or shell/PATH/mount behavior is uncertain | [`linux-shell`](.agents/skills/linux-shell/SKILL.md) | — |
 | **In-Flight** | Syntax-aware search, repeated codemods, or executable lint rules | [`ast-grep`](.agents/skills/ast-grep/SKILL.md) | — |
 | **Post-Change** | PR, branch diff, or pre-merge audit | [`review-tribunal-orchestrator`](.agents/skills/review-tribunal-orchestrator/SKILL.md) | [`docs/adr/`](docs/adr/README.md), [`docs/invariants.md`](docs/invariants.md) |
 | **Output** | Self-contained HTML technical article or visual essay | [`concept-article`](.agents/skills/concept-article/SKILL.md) | [`.agents/skills/concept-article/references/`](.agents/skills/concept-article/references/authoring.md) |
