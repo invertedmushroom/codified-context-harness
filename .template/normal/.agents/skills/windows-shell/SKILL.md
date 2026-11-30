@@ -1,7 +1,7 @@
 ---
 name: windows-shell
-description: Execution-shell selection, quoting, encoding, and Windows filesystem behavior for shell commands. Use when a shell command fails on Windows, quoting/encoding/path forms are uncertain, or a Windows filesystem error appears.
-whenToUse: A shell command fails on Windows, quoting/encoding/path forms are uncertain, or a Windows filesystem error appears.
+description: Windows shell selection, command resolution, PATH, quoting, encoding, and filesystem behavior. Use when a Windows command fails or runs an unexpected tool, quoting/encoding/path forms are uncertain, or a Windows filesystem error appears.
+whenToUse: A Windows command fails or runs an unexpected tool, quoting/encoding/path forms are uncertain, or a Windows filesystem error appears.
 ---
 
 # Windows shell execution
@@ -14,6 +14,20 @@ Identify the execution environment, shell/version, and receiving program's path 
 | Git Bash / MSYS | Bash | POSIX syntax is valid here; native-program arguments may undergo automatic path conversion |
 | WSL | The selected Linux distribution's shell | Use that distribution's tools and paths; Windows-mounted directories can have different filesystem behavior |
 | Docker | The container image's configured shell | Verify the image OS, shell, working directory, and host-to-container mounts |
+
+## Command resolution and PATH
+
+- Run diagnostics where the failure occurs. In a VS Code Remote-SSH terminal or a hook running PowerShell, check `hostname.exe`, `whoami.exe`, `Get-Location`, and `$PSVersionTable.PSVersion` before comparing results with another terminal.
+- Use `Get-Command pnpm` to see what PowerShell will invoke and `Get-Command pnpm -All` to list alternatives. Run `pnpm --version` in that session to catch a broken shim. For Python, `Get-Command python.exe -CommandType Application -TotalCount 1` selects the first executable. In a uv project with a lockfile, `uv run --locked python -c "import sys; print(sys.executable)"` shows the interpreter the project actually uses.
+- Compare `$env:Path` with the saved user and machine scopes using `[Environment]::GetEnvironmentVariable('Path', 'User')` and the same call with `'Machine'`. If a newly saved entry is missing from the process, relaunch the application that starts the terminal or hook and check again. Base edits on the value for the intended scope. Copying the combined process PATH into it can duplicate entries.
+- PowerShell passes `%PATH%` literally to `setx`. If a machine PATH edit used that syntax, inspect the stored value before expansion. This read-only check also works for the user scope with `HKCU:\Environment`.
+
+  ```powershell
+  $key = Get-Item 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment'
+  $key.GetValue('Path', '', 'DoNotExpandEnvironmentNames')
+  ```
+
+- For MSVC or clang-cl builds, configure and build from the matching Visual Studio developer shell so the compiler, SDK headers, and libraries come from the same environment. Use a separate CMake build directory for each toolchain to keep its cached compiler selection.
 
 ## Command construction
 
