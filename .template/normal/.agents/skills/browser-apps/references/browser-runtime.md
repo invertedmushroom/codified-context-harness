@@ -1,17 +1,17 @@
 # Browser State and Lifetime
-@META tier=3 | reference=typescript-browser-apps/browser-runtime | specialist="../SKILL.md"
 
-General browser reference supporting the Tier 2 specialist. For project state
-authority, schemas, and approval boundaries, locate the owning subsystem contracts
-through the project architecture (`docs/architecture.md`). Read the relevant
-sections rather than loading every branch.
+General browser reference supporting [browser-apps](../SKILL.md). If the project
+has architecture or subsystem contracts (such as `docs/architecture.md`), locate
+project state authority, schemas, and approval boundaries there. Read the
+relevant sections rather than loading every branch.
 
 ## Typed boundaries
 
-- Accept untrusted JSON, storage values, network messages, and worker messages as
-  `unknown`. Validate shape and domain constraints before publishing state.
-- Reuse the owning parser or schema. Type assertions and generated TypeScript
-  types do not validate arbitrary runtime values.
+- Treat untrusted JSON, storage values, network messages, and worker messages as
+  unvalidated input (in TypeScript, `unknown`). Validate shape and domain
+  constraints before publishing state.
+- Reuse the owning parser or schema. Static types, JSDoc annotations, and
+  TypeScript assertions do not validate arbitrary runtime values.
 - Construct a complete valid result before mutating live state. On rejection,
   preserve the last valid state and return an actionable diagnostic through the
   project's error channel.

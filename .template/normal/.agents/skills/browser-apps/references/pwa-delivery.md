@@ -1,9 +1,8 @@
 # PWA Delivery
-@META tier=3 | reference=typescript-browser-apps/pwa-delivery | specialist="../SKILL.md"
 
-Domain reference for tasks that change delivery. This describes verification
-criteria and does not claim that this repository already has a manifest,
-service worker, installation flow, or verified offline support.
+Delivery reference supporting [browser-apps](../SKILL.md). This describes
+verification criteria and does not claim that a repository already has a
+manifest, service worker, installation flow, or verified offline support.
 
 ## Establish the offline and update contract
 

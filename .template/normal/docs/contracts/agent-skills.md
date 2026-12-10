@@ -35,7 +35,7 @@ The byte inventory separates root instructions, name/description metadata, and c
 rtk proxy uv run --script scripts/validate_skills.py --self-test
 ```
 
-Use the [adoption checklist](../README.md#adoption-checklist) for live harness verification. The [TypeScript browser evaluations](../../.agents/skills/typescript-browser-apps/evals/EVALUATION.md) own their procedure, results, and behavioral coverage limits.
+Use the [adoption checklist](../README.md#adoption-checklist) for live harness verification. The [browser apps evaluations](../../.agents/skills/browser-apps/evals/EVALUATION.md) own their procedure, results, and behavioral coverage limits.
 
 ## Behavioral Skill Evaluation & Iterative Optimization Invariant
 

@@ -64,6 +64,6 @@ node scripts/check-markdown-links.mjs
 | [Concept article shell](../.agents/skills/concept-article/assets/article.html) | Offline-readable, naturally scrolling technical explanations with scientific figures, mathematics, and progressively enhanced interactions. |
 | [`scripts/validate_skills.py`](../scripts/validate_skills.py) | Static validation, temporary self-test fixtures, and byte inventory. |
 | [`scripts/check-markdown-links.mjs`](../scripts/check-markdown-links.mjs) | Repo-wide markdown link, path, and heading-anchor verification. |
-| [TypeScript browser evaluation suite](../.agents/skills/typescript-browser-apps/evals/EVALUATION.md) | Behavioral fixtures, grading procedure, recorded results, and evaluation limits. |
+| [Browser apps evaluation suite](../.agents/skills/browser-apps/evals/EVALUATION.md) | Behavioral fixtures, grading procedure, recorded results, and evaluation limits. |
 
 The [agent skill contract](contracts/agent-skills.md) owns skill authority rules, validation guarantees, and verification limits. Use the [adoption checklist](README.md#adoption-checklist) for live harness checks.

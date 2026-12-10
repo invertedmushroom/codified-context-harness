@@ -10,5 +10,9 @@
   {
     "id": "camera",
     "request": "The camera can stay active when someone leaves this panel while permission or preview startup is pending. Fix the panel's camera lifecycle while preserving the existing API. Users can stop capture and start again before an earlier request settles. Verify the asynchronous behavior."
+  },
+  {
+    "id": "webgpu",
+    "request": "The particle simulation runs with wrong gravity and tint on real GPUs, and frame capture fails WebGPU validation or returns skewed images at most canvas sizes. Fix the uniform packing and capture helpers while preserving the existing API and shader. No GPU is available here, so verify the byte layout directly."
   }
 ]

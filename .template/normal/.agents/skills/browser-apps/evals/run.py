@@ -14,13 +14,13 @@ CASES = json.loads((EVAL_ROOT / "cases.json").read_text(encoding="utf-8"))
 
 
 def prepare():
-    root = Path(tempfile.mkdtemp(prefix="typescript-browser-eval-"))
+    root = Path(tempfile.mkdtemp(prefix="browser-apps-eval-"))
     tasks = []
     for case in CASES:
         workspace = root / case["id"]
         shutil.copytree(EVAL_ROOT / "fixtures" / case["id"], workspace)
         request = (
-            f"Use $typescript-browser-apps at {EVAL_ROOT.parent / 'SKILL.md'}.\n\n"
+            f"Use $browser-apps at {EVAL_ROOT.parent / 'SKILL.md'}.\n\n"
             f"Work only in {workspace}.\n\n{case['request']}\n\n"
             "Use the workspace's files and the skill's instructions as input. "
             "Keep evaluation harnesses and other workspaces outside your investigation. "
