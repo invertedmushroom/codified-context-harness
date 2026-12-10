@@ -25,4 +25,4 @@ Work in **vertical slices** instead: one seam -> one failing test (**Red**) -> m
 
 ## Bug-Fix Rule
 
-When fixing a defect, pair this loop with `grounded-prm-debugger`: confirm the new regression test fails when the isolated fix hunk is reverted (`git apply -R`) and passes when restored.
+When fixing a defect, pair this loop with `grounded-prm-debugger`: confirm the new regression test fails without the isolated fix and passes with it — undo and re-apply your own fix edit, or use a scratch copy or worktree when the fix is entangled with other changes.

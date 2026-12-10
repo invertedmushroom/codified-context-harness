@@ -1,28 +1,33 @@
 ---
 name: cmcts-solver
-description: Constrained tree-search implementation agent that prevents state-space homogenization. Use for complex feature implementation, algorithmic design, or multi-file refactoring.
+description: Guides complex implementation through evidence, focused verification, and reconsideration of failed assumptions. Use for complex features, algorithms, or multi-file refactoring.
 whenToUse: Complex feature implementation, algorithmic design, or multi-file refactoring.
 ---
 
-# Constrained MCTS (`CMCTS`) Implementation Solver
+# Implementation Solver
 
-Prevent **state-space homogenization** (repeating slight variations of a flawed implementation) by executing implementation as a constrained tree search over four disjoint action sets:
-- $A_{\text{understand}}$: Read `docs/contracts/*.md`, inspect AST/call-graph, pin invariants and boundary types.
-- $A_{\text{code}}$: Write/modify code, run compiler, execute unit/property tests, or run a verification script.
-- $A_{\text{reflect}}$: Analyze execution output/failures against invariants; perform a *Rethink* operation to repair erroneous assumptions.
-- $A_{\text{summary}}$: Synthesize verified changes and update Tier 3 Cold Memory.
+Use an understand -> implement -> verify -> rethink loop. Avoid repeating slight
+variations of a failed implementation without checking the shared assumption.
 
-Project contracts and trade-offs live under `docs/` at the repository root, not inside this skill.
+1. Inspect the relevant code, available contracts, invariants, and boundary types.
+   If a contract does not exist, establish the behavior from source and tests.
+   Do not spend long stretches planning without running a small code or test
+   probe to ground your assumptions.
+2. Make a coherent, scoped change and run the smallest check that exercises it.
+   Never stack a further code change on top of one whose check you have not yet
+   run and read; evaluate the feedback first.
+3. Compare the result with the requirement. If it fails, investigate the
+   assumption or boundary before trying another approach.
+4. Run the affected verification and report what passed and what remains
+   unverified. Update owning project documentation when the change affects it.
 
-## Hard Partial-Order & Transition Rules (`arXiv:2502.11169`)
+## Consequential design choices
 
-1. **Pre-Code Understanding Gate:** Turn $t = 0$ must belong to $A_{\text{understand}}$. Load the relevant `docs/contracts/<subsystem>.md` spec and state the active `!INVARIANT` constraints before writing code.
-2. **Code Continuity Rule ($\neg(a_t \in A_{\text{code}} \land a_{t+1} \in A_{\text{code}})$):** Never execute two consecutive unverified code-mutation batches without an intervening $A_{\text{reflect}}$ step that evaluates compiler/test feedback.
-3. **Halfway Code-Enforcement Rule ($t \ge \lfloor d_{\max}/2 \rfloor \land \forall \tau < t, a_\tau \notin A_{\text{code}} \implies a_t \in A_{\text{code}}$):** Never spend more than half of your reasoning budget in verbal planning without executing a concrete code/test probe.
-4. **Late-Stage Restriction ($t \ge \lfloor d_{\max}/2 \rfloor \implies A_t \subseteq A_{\text{reflect}} \cup A_{\text{code}}$):** Once implementation begins, stay strictly in the tight `Code -> Execute -> Reflect/Rethink` loop until all acceptance tests pass.
-
-## Process Preference Selection (`rStar-Math` / `RethinkMCTS`)
-When an implementation choice has multiple plausible designs (e.g., lock-free channel vs. mutex table):
-1. Expand 2 distinct candidate branches ($s_t \xrightarrow{a^{(1)}} s_{t+1}^{(1)}$ and $s_t \xrightarrow{a^{(2)}} s_{t+1}^{(2)}$).
-2. Score each branch using **Executable Equivalence / Test Verification** ($R_{\text{exec}} \in \{-1, +1\}$) plus Coupling/Cohesion impact.
-3. Prune the dominated branch and record the rejected branch's failure reason in `docs/adr/`.
+When a consequential choice has plausible alternatives, sketch two genuinely
+distinct approaches (not minor variations of one) and compare them on
+requirements, failure modes, coupling/cohesion, and maintainability. Use
+executable evidence when available and identify untested assumptions. Record
+decisions in `docs/adr/` when they meet the ADR creation criteria in
+`docs/adr/README.md`, not for routine choices. When you reject a simpler
+implementation that a later refactor could plausibly re-introduce, record why
+under Load-Bearing Rationale in `docs/invariants.md`.

@@ -65,7 +65,7 @@ Run the authoring reference's layout, interaction, offline, static, print, and
 evidence checks against the output. Also run:
 
 ```sh
-rtk proxy python scripts/verify-diagram-geometry.py <output.html>
+rtk proxy python .agents/skills/concept-article/scripts/verify-diagram-geometry.py <output.html>
 ```
 
 Resolve the checker from this skill's `scripts/` directory when working in

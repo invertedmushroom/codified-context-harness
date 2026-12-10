@@ -1,6 +1,7 @@
 ---
 name: create-verification-skill
 description: Create and exercise a project-local skill for verifying an application's user journeys through its real UI, CLI, or public API. Use when asked to build a reusable app verification workflow.
+whenToUse: Building a reusable app verification workflow for real UI, CLI, or public API journeys.
 ---
 
 # Create an app verification skill

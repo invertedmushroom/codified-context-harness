@@ -35,7 +35,7 @@ For every architectural proposal, output an explicit **ATAM Decision Matrix**:
 - **Trade-off Points:** Decisions where improving Quality Attribute A directly degrades Quality Attribute B (e.g., bulk-clearing throughput vs. scheduling responsiveness).
 - **Risks & Non-Risks:** Unverified assumptions vs. mechanically proven bounds.
 
-## Step 4: Codify in Tier 3 Cold Memory
+## Step 4: Codify in Project Documentation
 Before creating or substantially revising a subsystem contract, read the
 [subsystem authoring template](references/subsystem-template.md)
 and use its coverage checklist. Worked examples are illustrative: replace sample
@@ -44,7 +44,16 @@ evidence. Keep target design distinct from implemented and verified behavior.
 
 When recovered guard rationale is at risk of being lost, preserve its condition,
 forbidden change, failure consequence, and canonical source in the owning
-subsystem contract. Keep trade-off rationale in DesignLore and link it from the
+subsystem contract. Keep trade-off rationale in `docs/adr/` and link it from the
 contract; edit existing entries in place.
+
+## ADR Creation Criteria
+
+Record a decision in `docs/adr/` when it is hard to reverse or constrains a
+subsystem seam or public contract. Capture the accepted trade-off and the
+alternatives considered. Routine, locally reversible choices do not get an ADR.
+When a simpler implementation was rejected and a later refactor could plausibly
+re-introduce it, record that under Load-Bearing Rationale in
+`docs/invariants.md` instead.
 
 Record accepted trade-offs in `docs/adr/` and update `docs/architecture.md` before implementation begins. Project contracts and trade-offs live under `docs/` at the repository root.

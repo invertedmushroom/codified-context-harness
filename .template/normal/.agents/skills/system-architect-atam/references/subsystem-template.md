@@ -4,7 +4,7 @@
 <!--
 Machine-Centric Authoring Rules (Codified Context Protocol):
 1. Zero narrative prose. Use exact file paths, symbol signatures, wire schemas, and state transitions.
-2. Scope strictly to ONE bounded subsystem so MCP `find_relevant_context()` loads zero irrelevant tokens.
+2. Scope strictly to ONE bounded subsystem so agents load only relevant contract context.
 3. Update this file in the same commit that alters any public seam, state transition, or invariant.
 -->
 

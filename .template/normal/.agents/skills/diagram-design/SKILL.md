@@ -59,7 +59,7 @@ marks. It must not conceal invalid architecture connectors.
 ## 4. Verify and deliver
 
 ```sh
-rtk proxy python scripts/verify-diagram-geometry.py <output.html>
+rtk proxy python .agents/skills/diagram-design/scripts/verify-diagram-geometry.py <output.html>
 ```
 
 Resolve the checker from this skill's `scripts/` directory if the working

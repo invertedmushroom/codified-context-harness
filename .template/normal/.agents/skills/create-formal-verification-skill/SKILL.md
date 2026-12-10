@@ -1,6 +1,7 @@
 ---
 name: create-formal-verification-skill
 description: Create and exercise a project-local verification skill for a stated invariant using a model checker or code verifier. Use when asked to model-check a protocol or prove a property of a critical implementation.
+whenToUse: Model-checking a protocol or formally proving a stated invariant of a critical implementation.
 ---
 
 # Create an invariant verification skill

@@ -1,18 +1,23 @@
 ---
 name: review-tribunal-orchestrator
-description: Orchestrates a multi-specialist code review with semantic file ordering and falsification verification of candidate findings. Use for any PR, branch diff, or pre-merge audit.
+description: Risk-scaled code review with semantic file ordering and falsification verification of candidate findings. Use for any PR, branch diff, or pre-merge audit.
 whenToUse: Any PR, branch diff, or pre-merge audit.
 ---
 
-# Multi-Agent Code Review Tribunal (`00-orchestrator`)
+# Risk-Scaled Code Review Tribunal
 
-Single-agent reviews suffer from attention dilution ($8.7\%$ drop in comment odds per additional file) and alphabetical ordering bias ($64\%$ lower defect detection on late-positioned files). Orchestrate a **5-Specialist + 1-Verifier Tribunal** using the protocol below.
+Scale the review to the diff, anchored to the Stage 1 signals: use direct
+single-reviewer review only when the diff stays within one subsystem and
+touches no Priority 0 or Priority 1 paths. Otherwise apply the relevant
+specialist lenses below, with separate reviewers when available and useful.
+Apply the same evidence and coverage standards in either case; do not claim a
+lens or path was checked if it was not.
 
 ---
 
 ## Stage 1: Preflight & "Breaking the Alphabet" Semantic File Ordering
 1. Pin the merge-base (`git rev-parse <base>`) and compute diff heterogeneity (number of distinct file extensions/subsystems) and PR class (`Feature`, `Refactor`, or `Bug-Fix`).
-2. **Never inspect files in alphabetical order.** Sort modified files into a **Semantic Inspection Order** and display this order + its rationale at the top of the review (Baum's 6th Principle — preserve the human reviewer's line of thought):
+2. Prioritize the changed paths by risk and dependency rather than relying on filename order (alphabetical inspection misses late-positioned defects). For multi-file or multi-lens reviews, display this semantic inspection order and its rationale at the top of the review:
    - **Priority 0 (never summarized or compressed away):** Deletion-only hunks, deleted files, and removed or weakened tests — a removed guard, backpressure check, or test case is routinely the highest-risk part of a diff (`!INVARIANT [Test_Preservation_Law]`).
    - **Priority 1:** Core state transitions, authority/security seams, and public module interfaces.
    - **Priority 2:** Cross-file callers and data-flow adapters.
@@ -21,8 +26,10 @@ Single-agent reviews suffer from attention dilution ($8.7\%$ drop in comment odd
 
 ---
 
-## Stage 2: Parallel Specialist Dispatch (Isolated Contexts)
-Dispatch (or sequentially execute with clean context) the four specialized review lenses over the sorted diff:
+## Stage 2: Relevant Review Lenses
+Apply the relevant lenses to the sorted diff. A single reviewer may cover them;
+delegate independent areas only when the change warrants it. For each applicable
+check, inspect the evidence or identify the coverage gap:
 
 ### Specialist 01: `01-security-prweaver` (Long-Horizon & Carrier Fusion Auditor)
 - **Target (*PRWeaver*, `arXiv:2608.02693`):** Defeat *Coherent Carrier Fusion* and *Multi-PR Attack Chains*.
@@ -57,7 +64,7 @@ Dispatch (or sequentially execute with clean context) the four specialized revie
 ---
 
 ## Stage 3: Falsification Verification Filter (`99-falsification-verifier`)
-Pass all candidate findings from Specialists `01–04` to the Falsification Verifier:
+For every candidate finding, whether found directly or by a specialist:
 - Classify each candidate as an **Implementation Defect**, **Decision Gap**, or **Verification Gap**. Missing rationale or evidence alone does not establish a defect.
 - Attempt to **disprove** each candidate finding by reading the exact target file, guard clauses, and test suite.
 - Retain implementation defects only with a reachable failure trace or violated contract/invariant. Drop style nits and unsupported speculation. For consequential decision or verification gaps, identify the affected guarantee, the unresolved choice or unchecked path, and the specific decision or evidence needed.
@@ -76,6 +83,9 @@ Use `CHANGES_REQUIRED` for verified blocking defects, `HUMAN_DECISION_REQUIRED`
 for unresolved consequential decisions or critical verification gaps, and `READY`
 only when no merge-relevant concerns remain within the inspected scope. A
 `WORKAROUND_INTRODUCED` finding remains unresolved at its current severity.
+For a direct review, use a concise verdict, inspected and unchecked coverage,
+and evidence-backed findings. Use the detailed schema below when it helps
+explain a larger review.
 
 ```markdown
 ## Verdict: [CHANGES_REQUIRED | HUMAN_DECISION_REQUIRED | READY]
@@ -88,7 +98,7 @@ only when no merge-relevant concerns remain within the inspected scope. A
 ### Findings & Decisions (Ranked by Semantic Risk)
 1. **`[SEVERITY | CONFIDENCE]` [Implementation Defect / Decision Gap / Verification Gap] [Specialist Lens]: [Title]** (`file.ext:line::symbol`)
    - **Evidence / Gap:** [Verified causal trace, or affected guarantee and unresolved decision/check; distinguish observation from consequence]
-   - **DesignLore / Contract Ref:** [Link to `docs/` or historical trade-off]
+   - **ADR / Contract Ref:** [Link to `docs/` or historical trade-off]
    - **Action:** [Condition-first concrete remedy]
 
 ### Follow-Up Status (follow-up reviews only)

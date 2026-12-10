@@ -23,7 +23,7 @@ owning reference before editing or finalizing:
 
 | Phase | Observable Signal | Skill | Owning Reference |
 | :--- | :--- | :--- | :--- |
-| **Task start** | Multi-step reasoning, planning, or analysis | [`sot-paradigm-router`](.agents/skills/sot-paradigm-router/SKILL.md) | — |
+| **Task start** | A compact sketch would clarify dependencies, states, or domain relationships | [`sot-paradigm-router`](.agents/skills/sot-paradigm-router/SKILL.md) | — |
 | **Discovery (Explicit)** | Large, ambiguous multi-session epic needing a decision map before building | [`wayfinder`](.agents/skills/wayfinder/SKILL.md) | [`docs/plan/`](docs/plan/README.md) |
 | **Exploration** | Map a codebase, trace a feature, or explain a change's impact | [`codebase-map`](.agents/skills/codebase-map/SKILL.md) | [`docs/architecture.md`](docs/architecture.md) |
 | **Pre-Change** | Architecture, module decomposition, deep seams, or non-functional requirements | [`system-architect-atam`](.agents/skills/system-architect-atam/SKILL.md) | [`docs/architecture.md`](docs/architecture.md), [`docs/adr/`](docs/adr/README.md) |
@@ -36,6 +36,10 @@ owning reference before editing or finalizing:
 | **In-Flight** | Shell command fails on Windows, or quoting/encoding/path forms are uncertain | [`windows-shell`](.agents/skills/windows-shell/SKILL.md) | — |
 | **In-Flight** | Linux command fails, or shell/PATH/mount behavior is uncertain | [`linux-shell`](.agents/skills/linux-shell/SKILL.md) | — |
 | **In-Flight** | Syntax-aware search, repeated codemods, or executable lint rules | [`ast-grep`](.agents/skills/ast-grep/SKILL.md) | — |
+| **In-Flight** | Filter noisy CLI output or check `rtk` / `rtk proxy` usage | [`rtk`](.agents/skills/rtk/SKILL.md) | — |
+| **In-Flight** | Prevent a recurring contributor mistake with a structural check (`/correct`) | [`correct`](.agents/skills/correct/SKILL.md) | [`docs/invariants.md`](docs/invariants.md) |
+| **Verification** | Build a reusable UI, CLI, or API journey verification skill | [`create-verification-skill`](.agents/skills/create-verification-skill/SKILL.md) | [`docs/architecture.md`](docs/architecture.md) |
+| **Verification** | Model-check a protocol or formally verify a critical invariant | [`create-formal-verification-skill`](.agents/skills/create-formal-verification-skill/SKILL.md) | [`docs/invariants.md`](docs/invariants.md) |
 | **Post-Change** | PR, branch diff, or pre-merge audit | [`review-tribunal-orchestrator`](.agents/skills/review-tribunal-orchestrator/SKILL.md) | [`docs/adr/`](docs/adr/README.md), [`docs/invariants.md`](docs/invariants.md) |
 | **Output** | Self-contained HTML technical article or visual essay | [`concept-article`](.agents/skills/concept-article/SKILL.md) | [`.agents/skills/concept-article/references/`](.agents/skills/concept-article/references/authoring.md) |
 | **Output** | Software diagram as HTML or inline SVG | [`diagram-design`](.agents/skills/diagram-design/SKILL.md) | [`.agents/skills/diagram-design/references/`](.agents/skills/diagram-design/references/visual-design.md) |
@@ -43,9 +47,9 @@ owning reference before editing or finalizing:
 
 ## 3. Core Guardrails
 
-- **Fidelity over recall:** never accept a bug hypothesis without an external
-  executable signal; a bug fix requires a regression test that flips when the fix
-  is reverted.
+- **Fidelity over recall:** a bug cause is confirmed only by a command, test,
+  or trace actually run — label code-reading conclusions unverified; a bug fix
+  requires a regression test that flips when the isolated fix is reverted.
 - **Verification before completion:** never claim tests pass, a build succeeds, or
   a bug is fixed without running the exact verification command fresh after the
   last edit and observing its exit status and output in the current turn.

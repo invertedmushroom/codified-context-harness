@@ -83,4 +83,4 @@ Sources: [Crossbeam channel sharing and channel types](https://docs.rs/crossbeam
   is unavailable, identify the untested behavior explicitly.
 - Report the resolved version and source path, relevant symbol or feature guard,
   exact command and result, and remaining verification gaps. Record durable
-  project facts using the constitution's Fact Placement Table.
+  project facts using the Fact Ownership table in `docs/README.md`.
