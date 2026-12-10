@@ -14,5 +14,9 @@
   {
     "id": "webgpu",
     "request": "The particle simulation runs with wrong gravity and tint on real GPUs, and frame capture fails WebGPU validation or returns skewed images at most canvas sizes. Fix the uniform packing and capture helpers while preserving the existing API and shader. No GPU is available here, so verify the byte layout directly."
+      },
+      {
+        "id": "wasm",
+        "request": "Large photos crash the image filter, and every photo after the first large one fails too. Memory use also keeps climbing after a photo the module rejects. Fix the filter's use of the WebAssembly module while preserving the existing API. No compiled module is available here, so verify against a stand-in engine built on a real WebAssembly.Memory."
   }
 ]

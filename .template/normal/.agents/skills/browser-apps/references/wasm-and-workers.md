@@ -8,9 +8,11 @@ vs. static-host constraints.
 ## Instantiation and feature detection
 
 - Over HTTP/HTTPS, prefer `WebAssembly.instantiateStreaming(fetch(url), imports)`
-  so compilation overlaps download. It requires `Content-Type: application/wasm`;
-  fall back to `response.arrayBuffer()` + `WebAssembly.instantiate()` if
-  streaming fails or when loading embedded/cached bytes.
+  so compilation overlaps download. It requires `Content-Type: application/wasm`.
+  When it rejects on that MIME check, the response body is still unread, so fall
+  back to `response.arrayBuffer()` + `WebAssembly.instantiate()`; after any
+  later streaming failure the body is consumed and must be fetched again. Use
+  the same `instantiate()` path when loading embedded/cached bytes.
 - Feature-detect optional WASM proposals (SIMD, relaxed SIMD, threads,
   exceptions, `memory64`) before loading specialized binaries rather than
   assuming uniform browser support.
@@ -20,10 +22,15 @@ vs. static-host constraints.
 - **Never cache typed-array views across calls that can grow memory:**
   `WebAssembly.Memory.prototype.grow()` (including internal `malloc`/allocator
   growth inside Rust/C/C++/Zig) immediately **detaches** the previous
-  `ArrayBuffer` (every existing `Uint8Array`, `Float32Array`, or `DataView`
-  becomes length `0` and throws or reads empty). Re-acquire views from
-  `wasm.memory.buffer` or check `view.buffer !== wasm.memory.buffer` before
-  every read/write.
+  `ArrayBuffer` of a non-shared memory. Existing typed arrays become length `0`.
+  Indexed reads return `undefined` and indexed writes are dropped **without an
+  error**; `TextDecoder.decode(view)` returns an empty string. Typed-array
+  methods (`set`, `slice`, `subarray`, `fill`) and `DataView` access throw
+  `TypeError`. A shared memory (threaded builds) is not
+  detached; its old views stay usable but end at the old size. In both cases,
+  re-acquire views from `wasm.memory.buffer` or check
+  `view.buffer !== wasm.memory.buffer` before every read/write, including after
+  a call into the module that can allocate.
 - Pair every explicit WASM heap allocation with a deterministic free/reset path
   (including `try`/`finally` around exceptions) so repeated jobs do not leak
   linear memory until tab OOM.
@@ -64,6 +71,10 @@ vs. static-host constraints.
   stylesheets, images, and fonts unless each one is either requested in CORS
   mode (`crossorigin` attribute plus CORS response headers) or served with a
   `Cross-Origin-Resource-Policy` header that permits the embedding origin.
+- A cross-origin isolated page can start a Worker from a script URL only when
+  that script's response carries its own `Cross-Origin-Embedder-Policy` header.
+  This applies to same-origin scripts too. Blob-URL Workers inherit the page's
+  policy.
 
 ## Large binary assets and OPFS
 
@@ -79,8 +90,10 @@ vs. static-host constraints.
   expose progress and cancellation (`AbortController`), and handle quota/eviction
   cleanly with user-visible recovery or export.
 
-**Check:** Exercise inputs large enough to trigger `memory.grow()` and confirm
-zero detached-buffer errors. Run repeated load/process/dispose cycles and verify
+**Check:** Exercise inputs large enough to trigger `memory.grow()` and verify
+the data read back afterwards, because indexed access through a stale typed
+array fails silently rather than raising an error. Run repeated
+load/process/dispose cycles and verify
 linear memory stays bounded. Test both `crossOriginIsolated === true` and
 `false` when threading is optional. Verify Worker crashes and cancellations
 release handles and leave the UI responsive.

@@ -59,7 +59,8 @@ target delivery mode:
 - Exercise the selected branch's failure, disposal, fallback, and recovery checks.
 - For HTML/WASM/WebGPU changes, verify over the real serving mode (`file://` if
   portable single-file, otherwise `http://localhost` with required headers) and
-  confirm zero console, WGSL, `uncapturederror`, or detached-buffer errors.
+  confirm zero console, WGSL, or `uncapturederror` errors. For WASM, also verify
+  data read back after memory growth: stale views can fail without an error.
 - When PWA behavior changes, exercise the applicable
   [production checks](references/pwa-delivery.md#production-checks).
 - Keep capability stubs separate from evidence of actual browser/GPU support.
@@ -72,6 +73,7 @@ GPU/WASM, persistence, or offline correctness.
 
 The [evaluation suite](evals/EVALUATION.md)
 is part of this skill's supporting resources. Use it when checking changes to the
-skill: it prepares isolated manifest, storage, camera, and WebGPU layout tasks
-in temporary workspaces. Its intentionally incomplete fixtures are separate from
-application tests and are loaded only for explicit evaluation work.
+skill: it prepares isolated manifest, storage, camera, WebGPU layout, and
+WebAssembly memory tasks in temporary workspaces. Its intentionally incomplete
+fixtures are separate from application tests and are loaded only for explicit
+evaluation work.
